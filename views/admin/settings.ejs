@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Settings | Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { padding-bottom: 0; background: #f1f5f9; }
+    .admin-header { background: #0f172a; color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .admin-nav { display: flex; gap: 1.25rem; padding: 0.85rem 1.5rem; background: white; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+    .admin-nav a { font-weight: 600; color: #64748b; }
+    .admin-nav a.active { color: #f59e0b; }
+    .form-box { max-width: 560px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem; }
+    .form-group input { width: 100%; padding: 0.7rem 1rem; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 1rem; }
+    .form-group small { color: #64748b; font-size: 0.8rem; }
+    .btn-submit { background: #f59e0b; color: #0f172a; padding: 0.85rem; border-radius: 8px; font-weight: 700; width: 100%; font-size: 1rem; margin-top: 0.5rem; border: none; cursor: pointer; }
+    .saved { background: #d1fae5; color: #059669; padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: 600; }
+    .logo-preview { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; border: 1px solid #e2e8f0; margin-top: 0.5rem; background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="admin-header">
+    <strong>🛒 Site Settings</strong>
+    <a href="/admin" style="color:#f59e0b">← Dashboard</a>
+  </div>
+  <div class="admin-nav">
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/products/add">Add Product</a>
+    <a href="/admin/settings" class="active">Settings</a>
+  </div>
+
+  <div class="form-box">
+    <h2 style="margin-bottom:1rem">Logo & Site Name</h2>
+    <% if (typeof query !== 'undefined' && query.saved) { %>
+      <div class="saved">✓ Settings saved successfully</div>
+    <% } %>
+    <!-- check query via URL - pass from route -->
+    <form method="POST" action="/admin/settings">
+      <div class="form-group">
+        <label>Site Name *</label>
+        <input type="text" name="site_name" value="<%= settings.site_name || 'Mobile Shop Ug' %>" required>
+        <small>Shown in header and browser title</small>
+      </div>
+      <div class="form-group">
+        <label>Tagline</label>
+        <input type="text" name="site_tagline" value="<%= settings.site_tagline || '' %>" placeholder="Uganda's Trusted Mobile Store">
+      </div>
+      <div class="form-group">
+        <label>Logo Image URL</label>
+        <input type="url" name="logo_url" value="<%= settings.logo_url || '' %>" placeholder="https://... (leave empty for default icon)">
+        <small>Paste a direct image link (PNG/JPG). Leave blank to use the bag icon.</small>
+        <% if (settings.logo_url) { %>
+          <img src="<%= settings.logo_url %>" alt="Logo preview" class="logo-preview">
+        <% } %>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" name="phone" value="<%= settings.phone || '0760632572' %>">
+        <small>Used for Call / WhatsApp buttons (update display in footer separately if needed)</small>
+      </div>
+      <button type="submit" class="btn-submit">Save Settings</button>
+    </form>
+  </div>
+</body>
+</html>

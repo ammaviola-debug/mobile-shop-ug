@@ -1,0 +1,197 @@
+<%- include('partials/header') %>
+
+<div class="main-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">CATEGORIES</div>
+    <div class="sidebar-items">
+      <div class="sidebar-item has-dropdown">
+        <a href="#" class="sidebar-link">Mobile Phones <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="/brand/Apple">Apple</a>
+          <a href="/brand/Samsung">Samsung</a>
+          <a href="/brand/Google Pixel">Google Pixel</a>
+          <a href="/brand/Xiaomi">Xiaomi</a>
+          <a href="/brand/Tecno">Tecno</a>
+          <a href="/brand/Infinix">Infinix</a>
+          <a href="/brand/Nokia">Nokia</a>
+          <a href="/brand/OnePlus">OnePlus</a>
+          <a href="/brand/Oppo">Oppo</a>
+          <a href="/brand/Huawei">Huawei</a>
+        </div>
+      </div>
+      <div class="sidebar-item has-dropdown">
+        <a href="#" class="sidebar-link">Accessories <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="/accessories/phone-covers">Phone Covers</a>
+          <a href="/accessories/screen-protectors">Screen Protectors</a>
+          <a href="/accessories/chargers">Chargers</a>
+          <a href="/accessories/earphones">Earphones</a>
+          <a href="/accessories/power-banks">Power Banks</a>
+        </div>
+      </div>
+      <div class="sidebar-item has-dropdown">
+        <a href="#" class="sidebar-link">Laptops & Desktops <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="/brand/Apple">MacBook</a>
+          <a href="/brand/Dell">Dell</a>
+          <a href="/brand/HP">HP</a>
+          <a href="/brand/Lenovo">Lenovo</a>
+        </div>
+      </div>
+      <div class="sidebar-item has-dropdown">
+        <a href="#" class="sidebar-link">Tablets <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="/brand/Apple">iPad</a>
+          <a href="/brand/Samsung">Samsung Tablets</a>
+        </div>
+      </div>
+      <div class="sidebar-item has-dropdown">
+        <a href="#" class="sidebar-link">Television Sets <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="/brand/Samsung">Samsung</a>
+          <a href="/brand/LG">LG</a>
+          <a href="/brand/Hisense">Hisense</a>
+          <a href="/brand/Sony">Sony</a>
+        </div>
+      </div>
+      <div class="sidebar-item has-dropdown">
+        <a href="#" class="sidebar-link">Home Appliances <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="/home/fridges">Fridges</a>
+          <a href="/home/fans">Fans</a>
+          <a href="/home/blenders">Blenders</a>
+        </div>
+      </div>
+      <div class="sidebar-item">
+        <a href="/category/repair" class="sidebar-link">Repair Spare</a>
+      </div>
+      <div class="sidebar-item has-dropdown">
+        <a href="#" class="sidebar-link">Games <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="/games/playstation">PlayStation</a>
+          <a href="/games/xbox">Xbox</a>
+          <a href="/games/controllers">Controllers</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <section class="hero" id="hero-banner">
+      <div class="hero-slide active">
+        <h1>Latest Smartphones</h1>
+        <p>Find the best deals on top brands</p>
+        <a href="/category/phones" class="btn btn-primary">Shop Now</a>
+      </div>
+      <div class="hero-slide">
+        <h1>Smart Repairs</h1>
+        <p>Expert service for all devices</p>
+        <a href="/category/repair" class="btn btn-primary">Learn More</a>
+      </div>
+      <div class="hero-slide">
+        <h1>Premium Accessories</h1>
+        <p>Cases, chargers, earphones & more</p>
+        <a href="/category/accessories" class="btn btn-primary">Shop Accessories</a>
+      </div>
+      <div class="hero-dots">
+        <span class="dot active" data-slide="0"></span>
+        <span class="dot" data-slide="1"></span>
+        <span class="dot" data-slide="2"></span>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="categories-section">
+  <div class="categories">
+    <a href="/category/phones" class="cat-item"><div class="cat-icon"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=100&h=100&fit=crop" alt="Phones"></div><span>Phones</span></a>
+    <a href="/category/televisions" class="cat-item"><div class="cat-icon"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=100&h=100&fit=crop" alt="TVs"></div><span>Televisions</span></a>
+    <a href="/category/repair" class="cat-item"><div class="cat-icon"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=100&h=100&fit=crop" alt="Repair"></div><span>Repair Spare</span></a>
+    <a href="/category/tablets" class="cat-item"><div class="cat-icon"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=100&h=100&fit=crop" alt="Tablets"></div><span>Tablets</span></a>
+    <a href="/category/laptops" class="cat-item"><div class="cat-icon"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=100&h=100&fit=crop" alt="Laptops"></div><span>Laptops</span></a>
+    <a href="/category/gaming" class="cat-item"><div class="cat-icon"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=100&h=100&fit=crop" alt="Gaming"></div><span>Gaming</span></a>
+    <a href="/category/home" class="cat-item"><div class="cat-icon"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=100&h=100&fit=crop" alt="Home"></div><span>Home Appliances</span></a>
+    <a href="/category/systems" class="cat-item"><div class="cat-icon"><img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=100&h=100&fit=crop" alt="Systems"></div><span>Systems</span></a>
+    <a href="/category/accessories" class="cat-item"><div class="cat-icon"><img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=100&h=100&fit=crop" alt="Accessories"></div><span>Accessories</span></a>
+  </div>
+
+  <div class="condition-tabs">
+    <a href="/shop?condition=UK Used" class="cond-btn active">UK-USED</a>
+    <a href="/shop?condition=Brand New" class="cond-btn">BRAND-NEW</a>
+    <a href="/shop?condition=Best Deals" class="cond-btn">BEST-DEALS</a>
+    <a href="/shop?condition=Premium Repack" class="cond-btn">PREMIUM-REPACK</a>
+    <a href="/shop?condition=Trending" class="cond-btn">TRENDING</a>
+    <a href="/accessories/phone-covers" class="cond-btn">PHONE CASES</a>
+  </div>
+
+  <div class="brand-marquee-wrapper">
+    <div class="brand-marquee">
+      <a href="/shop" class="brand-btn active">ALL</a>
+      <a href="/brand/Apple" class="brand-btn">APPLE</a>
+      <a href="/brand/Samsung" class="brand-btn">SAMSUNG</a>
+      <a href="/brand/Google Pixel" class="brand-btn">GOOGLE PIXEL</a>
+      <a href="/brand/Xiaomi" class="brand-btn">XIAOMI</a>
+      <a href="/brand/Tecno" class="brand-btn">TECNO</a>
+      <a href="/brand/Nokia" class="brand-btn">NOKIA</a>
+      <a href="/brand/Infinix" class="brand-btn">INFINIX</a>
+      <a href="/brand/OnePlus" class="brand-btn">ONEPLUS</a>
+      <a href="/brand/Dell" class="brand-btn">DELL</a>
+      <a href="/brand/HP" class="brand-btn">HP</a>
+      <a href="/brand/Sony" class="brand-btn">SONY</a>
+      <a href="/brand/LG" class="brand-btn">LG</a>
+      <a href="/brand/Hisense" class="brand-btn">HISENSE</a>
+      <a href="/shop" class="brand-btn">ALL</a>
+      <a href="/brand/Apple" class="brand-btn">APPLE</a>
+      <a href="/brand/Samsung" class="brand-btn">SAMSUNG</a>
+      <a href="/brand/Google Pixel" class="brand-btn">GOOGLE PIXEL</a>
+      <a href="/brand/Xiaomi" class="brand-btn">XIAOMI</a>
+      <a href="/brand/Tecno" class="brand-btn">TECNO</a>
+      <a href="/brand/Nokia" class="brand-btn">NOKIA</a>
+      <a href="/brand/Infinix" class="brand-btn">INFINIX</a>
+      <a href="/brand/OnePlus" class="brand-btn">ONEPLUS</a>
+      <a href="/brand/Dell" class="brand-btn">DELL</a>
+      <a href="/brand/HP" class="brand-btn">HP</a>
+      <a href="/brand/Sony" class="brand-btn">SONY</a>
+      <a href="/brand/LG" class="brand-btn">LG</a>
+      <a href="/brand/Hisense" class="brand-btn">HISENSE</a>
+    </div>
+  </div>
+
+  <h2 class="section-title">Featured Products</h2>
+  <div class="products-grid">
+    <% products.forEach(function(p) { %>
+      <article class="product-card">
+        <a href="/product/<%= p.id %>">
+          <div class="product-img">
+            <img src="<%= p.image %>" alt="<%= p.name %>" loading="lazy">
+            <span class="badge"><%= p.condition %></span>
+          </div>
+        </a>
+        <div class="product-body">
+          <a href="/product/<%= p.id %>"><h3 class="product-name"><%= p.name %></h3></a>
+          <div class="product-rating"><span class="stars">★★★★★</span> (<%= p.views %>)</div>
+          <div class="product-price" data-price="<%= p.price %>">UGX <%= Number(p.price).toLocaleString() %></div>
+          <% if (p.free_delivery) { %><div class="product-meta">✓ Eligible Free Delivery</div><% } %>
+          <div class="product-actions">
+            <button class="btn-add" onclick="addToCart(<%= p.id %>)">Add to Cart</button>
+            <a href="tel:+256760632572" class="btn-call">CALL</a>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.dot');
+  let current = 0;
+  function showSlide(i) {
+    slides.forEach((s, idx) => { s.classList.toggle('active', idx === i); dots[idx].classList.toggle('active', idx === i); });
+    current = i;
+  }
+  setInterval(() => showSlide((current + 1) % slides.length), 5000);
+  dots.forEach(d => d.addEventListener('click', () => showSlide(+d.dataset.slide)));
+</script>
+
+<%- include('partials/footer') %>

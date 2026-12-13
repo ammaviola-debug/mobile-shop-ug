@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<div class="categories-section" style="padding-top:1.25rem">
+  <div class="brand-header">
+    <h1><%= brand %></h1>
+    <p>Explore our collection of <%= brand %> products. High-quality devices and accessories with reliable performance.</p>
+  </div>
+  <p style="margin:1rem 0;color:#64748b"><%= products.length %> products available</p>
+  <div class="products-grid">
+    <% if (!products.length) { %><p style="grid-column:1/-1;text-align:center;padding:3rem;color:#64748b">No <%= brand %> products yet.</p><% } %>
+    <% products.forEach(function(p){ %>
+      <article class="product-card">
+        <a href="/product/<%= p.id %>"><div class="product-img"><img src="<%= p.image %>" alt="<%= p.name %>" loading="lazy"><span class="badge"><%= p.condition %></span></div></a>
+        <div class="product-body">
+          <a href="/product/<%= p.id %>"><h3 class="product-name"><%= p.name %></h3></a>
+          <div class="product-price" data-price="<%= p.price %>">UGX <%= Number(p.price).toLocaleString() %></div>
+          <div class="product-actions">
+            <button class="btn-add" onclick="addToCart(<%= p.id %>)">Add to Cart</button>
+            <a href="tel:+256760632572" class="btn-call">CALL</a>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,410 @@
+<%- include('partials/header') %>
+
+<div class="pdp">
+  <!-- Breadcrumb -->
+  <div class="pdp-breadcrumb">
+    <a href="/">Home</a> ›
+    <a href="/category/<%= product.category %>"><%= product.category %></a> ›
+    <span><%= product.name %></span>
+  </div>
+
+  <div class="pdp-main">
+    <!-- LEFT: Gallery -->
+    <div class="pdp-gallery">
+      <div class="pdp-main-img">
+        <img id="mainImg" src="<%= product.image %>" alt="<%= product.name %>">
+        <span class="badge pdp-badge"><%= product.condition %></span>
+      </div>
+      <div class="pdp-thumbs">
+        <button class="thumb active" onclick="setMainImg(this, '<%= product.image %>')">
+          <img src="<%= product.image %>" alt="">
+        </button>
+        <button class="thumb" onclick="setMainImg(this, '<%= product.image %>')">
+          <img src="<%= product.image %>" alt="">
+        </button>
+        <button class="thumb" onclick="setMainImg(this, '<%= product.image %>')">
+          <img src="<%= product.image %>" alt="">
+        </button>
+      </div>
+      <div class="pdp-share">
+        SHARE THIS PRODUCT
+        <div class="share-btns">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://wa.me/?text=<%= encodeURIComponent(product.name) %>"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER: Info -->
+    <div class="pdp-info">
+      <div class="pdp-tags">
+        <span class="tag-official">Official Store</span>
+        <% if (product.featured) { %><span class="tag-deal">HOT DEAL</span><% } %>
+      </div>
+      <h1 class="pdp-title"><%= product.name %></h1>
+      <div class="pdp-brand">Brand: <a href="/brand/<%= product.brand %>"><%= product.brand %></a></div>
+
+      <div class="pdp-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-count">(<%= product.views %> verified views)</span>
+      </div>
+
+      <div class="pdp-price-box">
+        <div class="pdp-price" data-price="<%= product.price %>">UGX <%= Number(product.price).toLocaleString() %></div>
+        <% if (product.original_price) { %>
+          <div class="pdp-old-price" data-price="<%= product.original_price %>">UGX <%= Number(product.original_price).toLocaleString() %></div>
+          <div class="pdp-discount">
+            -<%= Math.round((1 - product.price / product.original_price) * 100) %>%
+          </div>
+        <% } %>
+        <div class="pdp-stock">
+          <% if (product.stock > 0) { %>
+            <span class="in-stock"><%= product.stock %> items in stock</span>
+            <div class="stock-bar"><div class="stock-fill" style="width:<%= Math.min(100, product.stock * 4) %>%"></div></div>
+          <% } else { %>
+            <span class="out-stock">Out of stock</span>
+          <% } %>
+        </div>
+      </div>
+
+      <p class="pdp-desc"><%= product.description || 'Quality electronics from Mobile Shop Ug.' %></p>
+
+      <div class="pdp-actions">
+        <button class="btn-add-cart" onclick="addToCart(<%= product.id %>)">
+          <i class="fas fa-shopping-cart"></i> Add to cart
+        </button>
+        <a href="tel:+256760632572" class="btn-call-now"><i class="fas fa-phone"></i> CALL</a>
+        <a href="https://wa.me/256760632572?text=Hi,%20I%20want%20<%= encodeURIComponent(product.name) %>" class="btn-wa" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+
+      <div class="pdp-promos">
+        <div class="promo-item"><i class="fas fa-truck"></i> Free delivery on eligible items in Kampala</div>
+        <div class="promo-item"><i class="fas fa-shield-alt"></i> 7-day return on eligible products</div>
+        <div class="promo-item"><i class="fas fa-phone"></i> Call 0760 632 572 to order</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Delivery -->
+    <div class="pdp-delivery">
+      <h3>DELIVERY & RETURNS</h3>
+      <p class="delivery-note">Choose your location</p>
+
+      <div class="form-group">
+        <label>Region</label>
+        <select id="regionSelect" onchange="updateDistricts()">
+          <option value="">Select region</option>
+          <option value="central">Central</option>
+          <option value="eastern">Eastern</option>
+          <option value="northern">Northern</option>
+          <option value="western">Western</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>District / Area</label>
+        <select id="districtSelect">
+          <option value="">Please select region first</option>
+        </select>
+      </div>
+
+      <div class="delivery-info" id="deliveryInfo">
+        <div class="di-row"><i class="fas fa-shipping-fast"></i> <span>Shipping from UGX 5,000 within Kampala</span></div>
+        <div class="di-row"><i class="fas fa-map-marker-alt"></i> <span>Pickup available at Mabirizi Complex</span></div>
+        <div class="di-row"><i class="fas fa-undo"></i> <span>Free return within 7 days for eligible items</span></div>
+      </div>
+
+      <div class="seller-box">
+        <h4>SELLER INFORMATION</h4>
+        <strong>Mobile Shop Ug</strong>
+        <div class="seller-score">96% Seller Score</div>
+        <div class="seller-meta">Shipping speed: Excellent</div>
+        <a href="tel:+256760632572" class="btn-call-now" style="width:100%;justify-content:center;margin-top:0.75rem">Call Seller</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Specs + Reviews tabs -->
+  <div class="pdp-tabs">
+    <button class="tab-btn active" data-tab="details">Product Details</button>
+    <button class="tab-btn" data-tab="specs">Specifications</button>
+    <button class="tab-btn" data-tab="reviews">Customer Feedback</button>
+  </div>
+
+  <div class="pdp-tab-panels">
+    <div class="tab-panel active" id="tab-details">
+      <h3>About this product</h3>
+      <p><%= product.description || 'High quality electronics available at Mobile Shop Ug. UK Used and Brand New options with reliable after-sales support.' %></p>
+      <ul>
+        <li>Brand: <%= product.brand %></li>
+        <li>Category: <%= product.category %></li>
+        <li>Condition: <%= product.condition %></li>
+        <li>Stock: <%= product.stock %> available</li>
+        <% if (product.free_delivery) { %><li>✓ Eligible for free delivery</li><% } %>
+      </ul>
+    </div>
+
+    <div class="tab-panel" id="tab-specs">
+      <h3>Specifications</h3>
+      <% if (specs && specs.length) { %>
+        <table class="specs-table">
+          <% specs.forEach(function(s) { %>
+            <tr><td><%= s %></td></tr>
+          <% }) %>
+        </table>
+      <% } else { %>
+        <table class="specs-table">
+          <tr><td>Brand</td><td><%= product.brand %></td></tr>
+          <tr><td>Condition</td><td><%= product.condition %></td></tr>
+          <tr><td>Category</td><td><%= product.category %></td></tr>
+          <tr><td>Availability</td><td><%= product.stock %> in stock</td></tr>
+        </table>
+      <% } %>
+    </div>
+
+    <div class="tab-panel" id="tab-reviews">
+      <h3>Customer Feedback</h3>
+      <div class="reviews-summary">
+        <div class="big-score">4.8</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="rating-count">Based on <%= Math.max(12, Math.floor(product.views / 3)) %> verified ratings</div>
+        </div>
+      </div>
+      <div class="review-list">
+        <div class="review-card">
+          <div class="review-head"><strong>Joseph K.</strong> <span class="stars">★★★★★</span></div>
+          <p>Great phone, works perfectly. Delivery to Kampala was fast. Recommended!</p>
+          <span class="review-date">2 weeks ago</span>
+        </div>
+        <div class="review-card">
+          <div class="review-head"><strong>Grace N.</strong> <span class="stars">★★★★☆</span></div>
+          <p>Good condition UK used. Battery is solid. Seller was helpful on WhatsApp.</p>
+          <span class="review-date">1 month ago</span>
+        </div>
+        <div class="review-card">
+          <div class="review-head"><strong>David M.</strong> <span class="stars">★★★★★</span></div>
+          <p>Exactly as described. Free delivery made it easy. Will buy again.</p>
+          <span class="review-date">3 weeks ago</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Similar products -->
+  <% if (similar && similar.length) { %>
+  <div class="similar-section">
+    <h2 class="section-title">Similar Products</h2>
+    <div class="products-grid">
+      <% similar.forEach(function(p) { %>
+        <article class="product-card">
+          <a href="/product/<%= p.id %>">
+            <div class="product-img">
+              <img src="<%= p.image %>" alt="<%= p.name %>" loading="lazy">
+              <span class="badge"><%= p.condition %></span>
+            </div>
+          </a>
+          <div class="product-body">
+            <a href="/product/<%= p.id %>"><h3 class="product-name"><%= p.name %></h3></a>
+            <div class="product-price" data-price="<%= p.price %>">UGX <%= Number(p.price).toLocaleString() %></div>
+            <div class="product-actions">
+              <button class="btn-add" onclick="addToCart(<%= p.id %>)">Add to Cart</button>
+              <a href="tel:+256760632572" class="btn-call">CALL</a>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+  <% } %>
+</div>
+
+<style>
+.pdp { max-width: 1200px; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; }
+.pdp-breadcrumb { font-size: 0.8rem; color: #64748b; margin-bottom: 1rem; }
+.pdp-breadcrumb a { color: #64748b; }
+.pdp-breadcrumb a:hover { color: #f59e0b; }
+
+.pdp-main {
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  gap: 1.5rem;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Gallery - controlled size */
+.pdp-gallery { }
+.pdp-main-img {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1;
+  background: #f8fafc;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+.pdp-main-img img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.pdp-badge { position: absolute; top: 8px; left: 8px; }
+.pdp-thumbs { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
+.pdp-thumbs .thumb {
+  width: 56px; height: 56px; border: 2px solid #e2e8f0; border-radius: 8px;
+  overflow: hidden; padding: 0; background: #fff; cursor: pointer;
+}
+.pdp-thumbs .thumb.active { border-color: #f59e0b; }
+.pdp-thumbs .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pdp-share { margin-top: 1rem; font-size: 0.75rem; color: #64748b; }
+.share-btns { display: flex; gap: 0.5rem; margin-top: 0.4rem; }
+.share-btns a {
+  width: 32px; height: 32px; border-radius: 50%; background: #f1f5f9;
+  display: flex; align-items: center; justify-content: center; color: #64748b;
+}
+
+.pdp-tags { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; }
+.tag-official { background: #dbeafe; color: #1d4ed8; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; }
+.tag-deal { background: #fef3c7; color: #d97706; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; }
+.pdp-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.35rem; line-height: 1.35; }
+.pdp-brand { font-size: 0.85rem; color: #64748b; margin-bottom: 0.5rem; }
+.pdp-brand a { color: #f59e0b; font-weight: 600; }
+.pdp-rating { margin-bottom: 0.75rem; font-size: 0.85rem; }
+.rating-count { color: #64748b; margin-left: 0.35rem; }
+
+.pdp-price-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+.pdp-price { font-size: 1.5rem; font-weight: 800; color: #f59e0b; }
+.pdp-old-price { text-decoration: line-through; color: #94a3b8; font-size: 0.9rem; display: inline-block; margin-right: 0.5rem; }
+.pdp-discount { display: inline-block; background: #fef2f2; color: #dc2626; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px; }
+.pdp-stock { margin-top: 0.6rem; font-size: 0.85rem; }
+.in-stock { color: #059669; font-weight: 600; }
+.out-stock { color: #dc2626; font-weight: 600; }
+.stock-bar { height: 6px; background: #e2e8f0; border-radius: 4px; margin-top: 0.35rem; overflow: hidden; }
+.stock-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #10b981); border-radius: 4px; }
+
+.pdp-desc { color: #64748b; font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.55; }
+.pdp-actions { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.btn-add-cart {
+  flex: 1; min-width: 140px; background: #f59e0b; color: #0f172a; font-weight: 700;
+  padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.95rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+}
+.btn-call-now {
+  background: #0f172a; color: white; font-weight: 600; padding: 0.75rem 1rem;
+  border-radius: 8px; font-size: 0.9rem; display: flex; align-items: center; gap: 0.35rem;
+}
+.btn-wa {
+  background: #25d366; color: white; width: 48px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.pdp-promos { border-top: 1px solid #e2e8f0; padding-top: 0.85rem; }
+.promo-item { font-size: 0.82rem; color: #64748b; margin-bottom: 0.35rem; }
+.promo-item i { color: #f59e0b; margin-right: 0.4rem; width: 16px; }
+
+/* Delivery panel */
+.pdp-delivery {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  padding: 1rem; font-size: 0.85rem;
+}
+.pdp-delivery h3 { font-size: 0.8rem; letter-spacing: 0.04em; margin-bottom: 0.5rem; color: #0f172a; }
+.delivery-note { color: #64748b; margin-bottom: 0.75rem; font-size: 0.8rem; }
+.pdp-delivery .form-group { margin-bottom: 0.75rem; }
+.pdp-delivery label { font-size: 0.75rem; font-weight: 600; display: block; margin-bottom: 0.25rem; }
+.pdp-delivery select {
+  width: 100%; padding: 0.55rem 0.7rem; border: 1.5px solid #e2e8f0;
+  border-radius: 8px; font-size: 0.85rem; background: white;
+}
+.delivery-info { margin: 0.85rem 0; }
+.di-row { display: flex; gap: 0.5rem; margin-bottom: 0.45rem; color: #475569; font-size: 0.8rem; }
+.di-row i { color: #f59e0b; margin-top: 2px; }
+.seller-box {
+  border-top: 1px solid #e2e8f0; padding-top: 0.85rem; margin-top: 0.5rem;
+}
+.seller-box h4 { font-size: 0.75rem; letter-spacing: 0.04em; margin-bottom: 0.4rem; color: #64748b; }
+.seller-score { color: #059669; font-weight: 600; font-size: 0.85rem; }
+.seller-meta { color: #64748b; font-size: 0.8rem; }
+
+/* Tabs */
+.pdp-tabs { display: flex; gap: 0; border-bottom: 2px solid #e2e8f0; margin-bottom: 0; background: white; border-radius: 12px 12px 0 0; overflow: hidden; }
+.tab-btn {
+  flex: 1; padding: 0.85rem 1rem; background: transparent; font-weight: 600;
+  font-size: 0.9rem; color: #64748b; border-bottom: 3px solid transparent; margin-bottom: -2px;
+}
+.tab-btn.active { color: #f59e0b; border-bottom-color: #f59e0b; background: #fffbeb; }
+.pdp-tab-panels {
+  background: white; border: 1px solid #e2e8f0; border-top: none;
+  border-radius: 0 0 12px 12px; padding: 1.25rem; margin-bottom: 2rem;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.tab-panel h3 { margin-bottom: 0.75rem; font-size: 1.05rem; }
+.tab-panel ul { padding-left: 1.25rem; color: #475569; }
+.tab-panel li { margin-bottom: 0.35rem; }
+.specs-table { width: 100%; border-collapse: collapse; }
+.specs-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+.specs-table tr td:first-child { font-weight: 600; width: 40%; color: #64748b; background: #f8fafc; }
+
+.reviews-summary { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; }
+.big-score { font-size: 2.5rem; font-weight: 800; color: #0f172a; }
+.review-card { padding: 0.85rem 0; border-bottom: 1px solid #f1f5f9; }
+.review-head { display: flex; justify-content: space-between; margin-bottom: 0.35rem; font-size: 0.9rem; }
+.review-card p { color: #475569; font-size: 0.9rem; margin-bottom: 0.25rem; }
+.review-date { font-size: 0.75rem; color: #94a3b8; }
+
+.similar-section { margin-top: 0.5rem; }
+
+@media (max-width: 900px) {
+  .pdp-main { grid-template-columns: 1fr; }
+  .pdp-main-img { max-width: 220px; margin: 0 auto; }
+  .pdp-gallery { display: flex; flex-direction: column; align-items: center; }
+  .pdp-thumbs { justify-content: center; }
+  .pdp-delivery { order: 3; }
+}
+@media (max-width: 600px) {
+  .pdp { padding: 0.75rem; }
+  .pdp-title { font-size: 1.1rem; }
+  .pdp-price { font-size: 1.25rem; }
+  .tab-btn { font-size: 0.8rem; padding: 0.7rem 0.5rem; }
+}
+</style>
+
+<script>
+function setMainImg(btn, src) {
+  document.getElementById('mainImg').src = src;
+  document.querySelectorAll('.pdp-thumbs .thumb').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+const districts = {
+  central: ['Kampala', 'Wakiso', 'Mukono', 'Entebbe', 'Mpigi', 'Luweero'],
+  eastern: ['Jinja', 'Mbale', 'Tororo', 'Soroti', 'Iganga'],
+  northern: ['Gulu', 'Lira', 'Arua', 'Kitgum'],
+  western: ['Mbarara', 'Fort Portal', 'Kabale', 'Kasese', 'Hoima']
+};
+
+function updateDistricts() {
+  const region = document.getElementById('regionSelect').value;
+  const sel = document.getElementById('districtSelect');
+  sel.innerHTML = '<option value="">Please select</option>';
+  if (districts[region]) {
+    districts[region].forEach(d => {
+      const o = document.createElement('option');
+      o.value = d; o.textContent = d;
+      sel.appendChild(o);
+    });
+  }
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+</script>
+
+<%- include('partials/footer') %>

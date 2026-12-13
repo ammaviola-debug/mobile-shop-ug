@@ -1,0 +1,54 @@
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>About Us & Contact Us</h4>
+      <div class="footer-logo">
+        <span class="footer-logo-icon"><i class="fas fa-shopping-bag"></i></span>
+        <strong><%= (settings.site_name || 'Mobile Shop Ug').split(' ')[0] %> <span style="color:#f59e0b"><%= (settings.site_name || 'Mobile Shop Ug').split(' ').slice(1).join(' ') || 'Shop Ug' %></span></strong>
+      </div>
+      <p class="footer-desc">MOBILESHOP UGANDA is your trusted destination for quality phones, electronics, and accessories at competitive prices.</p>
+      <div class="social-links">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/256760632572" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <p><i class="fas fa-map-marker-alt"></i> Mabirizi Complex, Level 1, Room 28, Kampala Road, Uganda</p>
+      <p><i class="fas fa-phone"></i> <a href="tel:+256760632572"><%= settings.phone ? (settings.phone.startsWith('+') ? settings.phone : '+256 ' + settings.phone.replace(/^0/,'').replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3')) : '+256 760 632 572' %></a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:info@mobileshop.ug">info@mobileshop.ug</a></p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="/">Home</a>
+      <a href="/shop">Shop</a>
+      <a href="/category/phones">Phones</a>
+      <a href="/category/laptops">Laptops</a>
+      <a href="/category/accessories">Accessories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="/category/phones">Phones</a>
+      <a href="/category/televisions">Televisions</a>
+      <a href="/category/tablets">Tablets</a>
+      <a href="/category/gaming">Games</a>
+      <a href="/category/home">Home Appliances</a>
+      <a href="/category/repair">Repair Spare</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Mobile Shop Uganda. All rights reserved.</div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="tel:+256760632572" class="nav-item"><i class="fas fa-phone"></i><span>Call</span></a>
+  <a href="/" class="nav-item <%= typeof page !== 'undefined' && page === 'home' ? 'active' : '' %>"><i class="fas fa-home"></i><span>Home</span></a>
+  <a href="/shop" class="nav-item <%= typeof page !== 'undefined' && page === 'shop' ? 'active' : '' %>"><i class="fas fa-th-large"></i><span>Shop</span></a>
+  <a href="https://wa.me/256760632572" class="nav-item" target="_blank"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+  <a href="https://maps.google.com/?q=Mabirizi+Complex+Kampala" class="nav-item" target="_blank"><i class="fas fa-map-marker-alt"></i><span>Location</span></a>
+</nav>
+<script src="/js/app.js"></script>
+</body>
+</html>

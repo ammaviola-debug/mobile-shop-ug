@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' | ' : '' %><%= settings.site_name || 'Mobile Shop Ug' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-top">
+    <a href="/" class="logo">
+      <% if (settings.logo_url) { %>
+        <img src="<%= settings.logo_url %>" alt="Logo" class="logo-img">
+      <% } else { %>
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+      <% } %>
+      <div>
+        <div class="logo-text"><% var parts = (settings.site_name || 'Mobile Shop Ug').split(' '); %><%= parts[0] %> <span><%= parts.slice(1).join(' ') || 'Shop Ug' %></span></div>
+        <div class="logo-sub"><%= settings.site_tagline || "Uganda's Trusted Mobile Store" %></div>
+      </div>
+    </a>
+    <form action="/shop" method="GET" class="search-form">
+      <input type="text" name="q" placeholder="Search Smartphones, TVs, Speakers, MacBooks..." value="<%= typeof query !== 'undefined' && query.q ? query.q : '' %>">
+      <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+    <div class="header-actions">
+      <div class="currency-switcher">
+        <select id="currencySelect" onchange="changeCurrency(this.value)">
+          <option value="UGX">🇺🇬 UGX</option>
+          <option value="KES">🇰🇪 KES</option>
+          <option value="USD">🇺🇸 USD</option>
+        </select>
+      </div>
+      <a href="/shop" class="header-link">Price List</a>
+      <a href="/cart" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i> My Cart
+        <% if (cartCount > 0) { %><span class="cart-badge"><%= cartCount %></span><% } %>
+      </a>
+    </div>
+  </div>
+  <div class="brand-bar">
+    <a href="/brand/Apple">Apple</a>
+    <a href="/brand/Samsung">Samsung</a>
+    <a href="/brand/Google Pixel">Google Pixel</a>
+    <a href="/brand/Xiaomi">Xiaomi</a>
+    <a href="/brand/Tecno">Tecno</a>
+    <a href="/brand/Nokia">Nokia</a>
+    <a href="/brand/Infinix">Infinix</a>
+    <a href="/brand/OnePlus">OnePlus</a>
+    <a href="/brand/Oppo">Oppo</a>
+    <a href="/brand/Huawei">Huawei</a>
+    <a href="/brand/Dell">Dell</a>
+    <a href="/brand/HP">HP</a>
+    <a href="/brand/Lenovo">Lenovo</a>
+    <a href="/brand/Sony">Sony</a>
+    <a href="/brand/LG">LG</a>
+    <a href="/brand/Hisense">Hisense</a>
+    <a href="/accessories/phone-covers">Phone Covers</a>
+    <a href="/accessories/chargers">Chargers</a>
+    <a href="/accessories/earphones">Earphones</a>
+    <a href="/accessories/power-banks">Power Banks</a>
+  </div>
+</header>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Mobile Shop Ug</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { padding-bottom: 0; background: #f1f5f9; }
+    .admin-header { background: #0f172a; color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .admin-nav { display: flex; gap: 1.25rem; padding: 0.85rem 1.5rem; background: white; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+    .admin-nav a { font-weight: 600; color: #64748b; }
+    .admin-nav a.active { color: #f59e0b; }
+    .admin-content { padding: 1.5rem; max-width: 1300px; margin: 0 auto; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card { background: white; border-radius: 12px; padding: 1.25rem; border: 1px solid #e2e8f0; }
+    .stat-card h3 { font-size: 0.8rem; color: #64748b; margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .stat-card .num { font-size: 1.6rem; font-weight: 800; color: #0f172a; }
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 2rem; }
+    .chart-card { background: white; border-radius: 12px; padding: 1.25rem; border: 1px solid #e2e8f0; }
+    .chart-card h3 { font-size: 0.95rem; margin-bottom: 1rem; }
+    .chart-card canvas { max-height: 260px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: white; border-radius: 12px; overflow: hidden; }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; font-weight: 600; }
+    .badge { padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
+    .badge-pending { background: #fef3c7; color: #d97706; }
+    .badge-completed { background: #d1fae5; color: #059669; }
+    .btn-sm { padding: 0.3rem 0.65rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600; margin-right: 0.25rem; display: inline-block; }
+    .btn-edit { background: #e0f2fe; color: #0369a1; }
+    .btn-delete { background: #fef2f2; color: #dc2626; }
+    .btn-add { background: #f59e0b; color: #0f172a; padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 700; display: inline-block; margin-bottom: 1rem; }
+    @media (max-width: 800px) { .charts-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="admin-header">
+    <strong>🛒 Mobile Shop Ug — Admin</strong>
+    <div>
+      <a href="/" style="color:#f59e0b;margin-right:1rem">View Site</a>
+      <a href="/admin/logout" style="color:#f59e0b">Logout</a>
+    </div>
+  </div>
+  <div class="admin-nav">
+    <a href="/admin" class="active">Dashboard</a>
+    <a href="/admin/products/add">Add Product</a>
+    <a href="/admin/settings">Settings</a>
+  </div>
+
+  <div class="admin-content">
+    <div class="stats-grid">
+      <div class="stat-card"><h3>Products</h3><div class="num"><%= stats.totalProducts %></div></div>
+      <div class="stat-card"><h3>Orders</h3><div class="num"><%= stats.totalOrders %></div></div>
+      <div class="stat-card"><h3>Revenue</h3><div class="num">UGX <%= Number(stats.totalRevenue).toLocaleString() %></div></div>
+      <div class="stat-card"><h3>Low Stock</h3><div class="num" style="color:#dc2626"><%= stats.lowStock %></div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Products by Category</h3>
+        <canvas id="catChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Products by Condition</h3>
+        <canvas id="condChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Top Brands</h3>
+        <canvas id="brandChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Orders (last days)</h3>
+        <canvas id="ordersChart"></canvas>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+      <h2 style="font-size:1.15rem">Products (<%= products.length %>)</h2>
+      <a href="/admin/products/add" class="btn-add">+ Add Product</a>
+    </div>
+    <div style="overflow-x:auto;margin-bottom:2rem">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th>Condition</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <% products.forEach(function(p) { %>
+            <tr>
+              <td><%= p.id %></td>
+              <td><%= p.name %></td>
+              <td><%= p.brand %></td>
+              <td><%= p.category %></td>
+              <td>UGX <%= Number(p.price).toLocaleString() %></td>
+              <td><%= p.stock %></td>
+              <td><%= p.condition %></td>
+              <td>
+                <a href="/admin/products/edit/<%= p.id %>" class="btn-sm btn-edit">Edit</a>
+                <a href="/admin/products/delete/<%= p.id %>" class="btn-sm btn-delete" onclick="return confirm('Delete this product?')">Delete</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="font-size:1.15rem;margin-bottom:0.75rem">Recent Orders</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Customer</th><th>Phone</th><th>Total</th><th>Status</th><th>Date</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <% if (!orders.length) { %>
+            <tr><td colspan="7" style="text-align:center;color:#64748b;padding:2rem">No orders yet</td></tr>
+          <% } %>
+          <% orders.forEach(function(o) { %>
+            <tr>
+              <td><%= o.id %></td>
+              <td><%= o.customer_name %></td>
+              <td><%= o.phone %></td>
+              <td>UGX <%= Number(o.total).toLocaleString() %></td>
+              <td><span class="badge <%= o.status === 'completed' ? 'badge-completed' : 'badge-pending' %>"><%= o.status %></span></td>
+              <td><%= o.created_at ? String(o.created_at).slice(0,10) : '-' %></td>
+              <td>
+                <% if (o.status !== 'completed') { %>
+                  <a href="/admin/orders/<%= o.id %>/status?status=completed" class="btn-sm btn-edit">Mark done</a>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const catData = <%- JSON.stringify(charts.byCategory) %>;
+    const condData = <%- JSON.stringify(charts.byCondition) %>;
+    const brandData = <%- JSON.stringify(charts.byBrand) %>;
+    const orderData = <%- JSON.stringify(charts.recentOrders) %>;
+
+    new Chart(document.getElementById('catChart'), {
+      type: 'doughnut',
+      data: {
+        labels: catData.map(d => d.category),
+        datasets: [{ data: catData.map(d => d.count), backgroundColor: ['#f59e0b','#0f172a','#3b82f6','#10b981','#ef4444','#8b5cf6','#ec4899','#64748b'] }]
+      },
+      options: { plugins: { legend: { position: 'bottom' } } }
+    });
+
+    new Chart(document.getElementById('condChart'), {
+      type: 'pie',
+      data: {
+        labels: condData.map(d => d.condition),
+        datasets: [{ data: condData.map(d => d.count), backgroundColor: ['#f59e0b','#10b981','#3b82f6','#ef4444','#8b5cf6'] }]
+      },
+      options: { plugins: { legend: { position: 'bottom' } } }
+    });
+
+    new Chart(document.getElementById('brandChart'), {
+      type: 'bar',
+      data: {
+        labels: brandData.map(d => d.brand),
+        datasets: [{ label: 'Products', data: brandData.map(d => d.count), backgroundColor: '#f59e0b' }]
+      },
+      options: { scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }, plugins: { legend: { display: false } } }
+    });
+
+    new Chart(document.getElementById('ordersChart'), {
+      type: 'line',
+      data: {
+        labels: orderData.map(d => d.day || ''),
+        datasets: [{
+          label: 'Orders',
+          data: orderData.map(d => d.count),
+          borderColor: '#0f172a',
+          backgroundColor: 'rgba(245,158,11,0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+    });
+  </script>
+</body>
+</html>

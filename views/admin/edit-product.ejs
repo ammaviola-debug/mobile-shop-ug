@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Product | Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { padding-bottom: 0; background: #f1f5f9; }
+    .admin-header { background: #0f172a; color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .form-box { max-width: 640px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.7rem 1rem; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 1rem; }
+    .form-group textarea { min-height: 80px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit { background: #f59e0b; color: #0f172a; padding: 0.85rem; border-radius: 8px; font-weight: 700; width: 100%; font-size: 1rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="admin-header">
+    <strong>🛒 Edit Product #<%= product.id %></strong>
+    <a href="/admin" style="color:#f59e0b">← Back</a>
+  </div>
+  <div class="form-box">
+    <form method="POST" action="/admin/products/edit/<%= product.id %>">
+      <div class="form-group"><label>Product Name *</label><input type="text" name="name" value="<%= product.name %>" required></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Brand *</label>
+          <input type="text" name="brand" value="<%= product.brand %>" required>
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select name="category" required>
+            <% ['phones','tablets','laptops','accessories','televisions','gaming','home','systems','repair','sound'].forEach(function(c) { %>
+              <option value="<%= c %>" <%= product.category === c ? 'selected' : '' %>><%= c %></option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Condition *</label>
+          <select name="condition" required>
+            <% ['UK Used','Brand New','Best Deals','Premium Repack'].forEach(function(c) { %>
+              <option value="<%= c %>" <%= product.condition === c ? 'selected' : '' %>><%= c %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group"><label>Stock *</label><input type="number" name="stock" value="<%= product.stock %>" min="0" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Price (UGX) *</label><input type="number" name="price" value="<%= product.price %>" required></div>
+        <div class="form-group"><label>Original Price</label><input type="number" name="original_price" value="<%= product.original_price || '' %>"></div>
+      </div>
+      <div class="form-group"><label>Image URL *</label><input type="url" name="image" value="<%= product.image %>" required></div>
+      <div class="form-group"><label>Description</label><textarea name="description"><%= product.description || '' %></textarea></div>
+      <div class="form-group">
+        <label>Featured?</label>
+        <select name="featured">
+          <option value="0" <%= !product.featured ? 'selected' : '' %>>No</option>
+          <option value="1" <%= product.featured ? 'selected' : '' %>>Yes</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-submit">Save Changes</button>
+    </form>
+  </div>
+</body>
+</html>

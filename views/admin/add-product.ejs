@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Product | Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { padding-bottom: 0; background: #f1f5f9; }
+    .admin-header { background: #0f172a; color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .form-box { max-width: 640px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.7rem 1rem; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 1rem; }
+    .form-group textarea { min-height: 80px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit { background: #f59e0b; color: #0f172a; padding: 0.85rem; border-radius: 8px; font-weight: 700; width: 100%; font-size: 1rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="admin-header">
+    <strong>🛒 Add New Product</strong>
+    <a href="/admin" style="color:#f59e0b">← Back</a>
+  </div>
+  <div class="form-box">
+    <h2 style="margin-bottom:1.25rem">Add Product</h2>
+    <form method="POST" action="/admin/products/add">
+      <div class="form-group"><label>Product Name *</label><input type="text" name="name" required placeholder="e.g. iPhone 14 Pro 256GB"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Brand *</label>
+          <select name="brand" required>
+            <option value="">Select</option>
+            <option>Apple</option><option>Samsung</option><option>Google Pixel</option><option>Xiaomi</option>
+            <option>Tecno</option><option>Nokia</option><option>Infinix</option><option>OnePlus</option>
+            <option>Oppo</option><option>Huawei</option><option>Dell</option><option>HP</option>
+            <option>Lenovo</option><option>Sony</option><option>LG</option><option>Hisense</option>
+            <option>Oraimo</option><option>Anker</option><option>Microsoft</option><option>Generic</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select name="category" required>
+            <option value="phones">Phones</option>
+            <option value="tablets">Tablets</option>
+            <option value="laptops">Laptops</option>
+            <option value="accessories">Accessories</option>
+            <option value="televisions">Televisions</option>
+            <option value="gaming">Games & Gaming</option>
+            <option value="home">Home Appliances</option>
+            <option value="systems">Systems</option>
+            <option value="repair">Repair Spare</option>
+            <option value="sound">Sound Systems</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Condition *</label>
+          <select name="condition" required>
+            <option value="UK Used">UK Used</option>
+            <option value="Brand New">Brand New</option>
+            <option value="Best Deals">Best Deals</option>
+            <option value="Premium Repack">Premium Repack</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Stock *</label><input type="number" name="stock" value="10" min="0" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Price (UGX) *</label><input type="number" name="price" required placeholder="2450000"></div>
+        <div class="form-group"><label>Original Price</label><input type="number" name="original_price" placeholder="2800000"></div>
+      </div>
+      <div class="form-group"><label>Image URL *</label><input type="url" name="image" required placeholder="https://..."></div>
+      <div class="form-group"><label>Description</label><textarea name="description"></textarea></div>
+      <div class="form-group">
+        <label>Featured?</label>
+        <select name="featured"><option value="0">No</option><option value="1">Yes</option></select>
+      </div>
+      <button type="submit" class="btn-submit">Add Product</button>
+    </form>
+  </div>
+</body>
+</html>
